@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>羅凡峻 | 個人自我介紹與生活誌</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-color: #1f2937;
+      --sub-text: #4b5563;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --accent: #2563eb;
+      --border-color: #e5e7eb;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --sub-text: #94a3b8;
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --accent: #60a5fa;
+      --border-color: #334155;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 頂部導覽與深淺模式切換 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* 個人主視覺卡片 */
+    .hero {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      color: var(--sub-text);
+    }
+
+    .hero-meta span {
+      background: var(--bg-color);
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .hero p {
+      color: var(--sub-text);
+      font-size: 1rem;
+    }
+
+    /* 頁籤切換功能 */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 卡片網格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      color: var(--sub-text);
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    /* 互動按鈕與抽籤區 */
+    .action-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-color);
+      border: 1px dashed var(--primary);
+      min-height: 60px;
+      color: var(--text-color);
+      font-size: 0.95rem;
+    }
+
+    /* 時間軸樣式 */
+    .timeline-item {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-item .date {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 技能進度條 */
+    .skill-bar {
+      margin-bottom: 12px;
+    }
+
+    .skill-bar label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: var(--bg-color);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--sub-text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部導覽列 -->
+    <header>
+      <div class="brand">
+        <span>羅凡峻 / Lo Fan-Chun</span>
+        <span class="badge">正修資管二技</span>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 切換深色模式</button>
+    </header>
+
+    <!-- 個人主視覺 -->
+    <section class="hero">
+      <div>
+        <h1>你好，我是羅凡峻 👋</h1>
+        <div class="hero-meta">
+          <span>🎂 2002 / 11 / 25（射手座）</span>
+          <span>📍 台南 / 高雄阿蓮</span>
+          <span>🍲 荳鍋燒 儲備經營者</span>
+          <span>🎓 正修科技大學 資訊管理系（假日班）</span>
+        </div>
+        <p>
+          我是一個重視行動力與務實成長的人。目前正一邊就讀正修科大資管二技（學習數位行銷、SEO 與 AI 應用），一邊在高雄阿蓮的「荳鍋燒」從早班備料、煮湯頭到獨立顧店，朝接手經營的目標邁進。工作與學業之外，我喜歡打籃球訓練爆發力、研究梅花易數與塔羅牌來釐清思緒，也喜歡用底片相機與 Insta360 記錄生活。
+        </p>
+      </div>
+    </section>
+
+    <!-- 頁籤切換按鈕 -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="about">關於與專長</button>
+      <button class="tab-btn" data-tab="experience">經歷時間軸</button>
+      <button class="tab-btn" data-tab="interactive">互動小工具（抽籤 / 隨機推薦）</button>
+    </nav>
+
+    <!-- 分頁 1：關於與專長 -->
+    <section id="about" class="tab-content active">
+      <div class="grid">
+        <div class="card">
+          <h2>核心技能與學習方向</h2>
+          <div class="skill-bar">
+            <label><span>餐飲實務與店面營運（荳鍋燒）</span><span>85%</span></label>
+            <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <label><span>數位行銷、SEO 與專案管理</span><span>75%</span></label>
+            <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <label><span>電商倉儲與出貨流程管理</span><span>80%</span></label>
+            <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <label><span>AI 工具應用與網頁實作</span><span>70%</span></label>
+            <div class="bar-bg"><div class="bar-fill" style="width: 70%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>生活興趣與日常</h2>
+          <ul>
+            <li><strong>運動健身：</strong>熱愛籃球，專注提升彈跳力、身體對抗性與爆發力。</li>
+            <li><strong>影像紀錄：</strong>使用底片相機與 Insta360 全景相機拍攝與剪輯日常。</li>
+            <li><strong>傳統智慧與反思：</strong>研究梅花易數、八字與塔羅牌，作為職涯與人際的思考工具。</li>
+            <li><strong>音樂與休閒：</strong>喜歡 Cigarettes After Sex、打台灣麻將、陪貓咪看電影（如《Flow》）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：經歷時間軸 -->
+    <section id="experience" class="tab-content">
+      <div class="card">
+        <h2>2026 個人成長與職涯里程碑</h2>
+        <div class="timeline-item">
+          <div class="date">2026 / 10 – 現在</div>
+          <strong>荳鍋燒（高雄阿蓮區）｜餐飲學徒 → 獨立早班營運</strong>
+          <p>學習湯頭熬製、備料與出餐流程，朝向完整接手店面經營邁進；並於 11 月在正修科大完成《荳鍋燒品牌開店與營運建置專案》簡報。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="date">2026 / 09 – 現在</div>
+          <strong>正修科技大學｜資訊管理系二技（假日班）</strong>
+          <p>進修數位行銷實務、SEO 基礎、專案管理與 Green AI 等課程，將所學直接應用於餐飲品牌經營。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="date">2026 / 05 – 2026 / 09</div>
+          <strong>寵物食品蝦皮電商｜倉儲理貨與出貨專員</strong>
+          <p>負責電商訂單包裝、庫存盤點與出貨流程；期間亦曾兼職晚班餐飲工作，培養高度抗壓與時間管理能力。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="date">2026 / 09</div>
+          <strong>韓國首爾自由行</strong>
+          <p>走訪明洞、聖水洞等地探索咖啡廳與選物店，累積品牌美學與服務觀察靈感。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：互動小工具 -->
+    <section id="interactive" class="tab-content">
+      <div class="grid">
+        <div class="card">
+          <h2>🔮 每日梅花易數／靈感小籤</h2>
+          <p style="color: var(--sub-text); font-size: 0.9rem;">
+            結合我平時的興趣，點擊下方按鈕抽取今天的行動建議與運勢指引：
+          </p>
+          <button class="action-btn" id="divineBtn">抽取今日靈感籤</button>
+          <div class="result-box" id="divineResult">點擊上方按鈕，看看今天的卦象指引...</div>
+        </div>
+
+        <div class="card">
+          <h2>🍲 今天「荳鍋燒」要吃什麼？</h2>
+          <p style="color: var(--sub-text); font-size: 0.9rem;">
+            幫選擇困難的你隨機搭配一碗今天的鍋燒組合與加料推薦：
+          </p>
+          <butt
